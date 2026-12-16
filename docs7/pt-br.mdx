@@ -1,0 +1,73 @@
+---
+title: "Voz brasileira da ElevenLabs para Shorts, Reels e canal dark"
+description: "Como usar a voz o1OFbwdvCgUIEgO4HfqF em português do Brasil: pelo site da ElevenLabs sem programar, pela API e com tags de áudio testadas."
+keywords: ["voz ElevenLabs português", "voz brasileira ElevenLabs", "canal dark", "Shorts", "Reels", "tags de áudio", "pt-BR"]
+---
+
+Esta é a voz do próprio autor, publicada na Biblioteca de Vozes da ElevenLabs: masculina, energética, de ritmo rápido, feita para Shorts, Reels, TikTok, canal dark e anúncios.
+
+<Note>
+Todo o áudio deste site é gerado por IA na ElevenLabs e traz as credenciais de conteúdo C2PA da ElevenLabs.
+</Note>
+
+<audio controls preload="none" src="https://raw.githubusercontent.com/Pushh00/elevenlabs-ptbr-voice/main/samples/00-library-preview.mp3"></audio>
+
+## Como usar sem programar
+
+1. Abra a voz na biblioteca: [elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF](https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF).
+2. Clique em **Adicionar às minhas vozes**.
+3. Abra **Text to Speech**, escolha a voz e o modelo **Eleven v4**.
+4. Cole o roteiro. Para dar emoção, use tags em inglês entre colchetes antes da frase, por exemplo `[excited]` ou `[whispers]`.
+5. Gere e baixe o áudio.
+
+<Warning>
+As tags só funcionam no Eleven v4 e no Eleven v3. No Multilingual v2 e no Flash v2.5 o texto entre colchetes é lido em voz alta.
+</Warning>
+
+## O que significa cada dado da voz
+
+| Dado | Valor | O que significa |
+| :--- | :--- | :--- |
+| `voice_id` | `o1OFbwdvCgUIEgO4HfqF` | O código da voz, usado em API e automações |
+| Notice period | 2 anos | Aviso mínimo que o dono da voz precisa dar antes de tirá-la da biblioteca |
+| Live moderation | Desligada | Sem checagem extra antes de gerar, então não adiciona espera |
+| Ajustada para | v4, v4 Turbo, Multilingual v2, Flash v2.5, Voice Changer | A voz foi treinada para soar bem nesses modelos |
+
+Dados conferidos nas configurações da voz na ElevenLabs em 16/12/2026.
+
+## Qual modelo usar?
+
+- **Eleven v4:** melhor qualidade para vídeo e o único caminho para as tags de áudio.
+- **Eleven v4 Turbo:** respostas em tempo real, para agentes de voz.
+- **Flash v2.5:** gerar muito volume sem tags, mais rápido e mais barato.
+
+## Tags de áudio testadas
+
+Quatro roteiros testados nesta voz, com o texto exato, o áudio e o custo: [Audio tags in Brazilian Portuguese](/audio-tags). Resumo:
+
+| Objetivo | Tags |
+| :--- | :--- |
+| Gancho nos primeiros 2 segundos | `[excited]`, `[surprised]` |
+| Segredo, curiosidade | `[whispers]`, `[curious]` |
+| Canal dark | `[dramatically]`, `[pause]`, `[long pause]` |
+| Humor | `[sarcastic]`, `[laughs]`, `[sighs]` |
+| Anúncio | `[warmly]`, `[excited]` |
+
+Escreva a tag em inglês e o texto em português. A tag vale até a próxima tag. Vírgula e ponto fazem pausas, `…` faz uma pausa maior e MAIÚSCULA dá ênfase.
+
+## Pela API
+
+```bash
+export ELEVENLABS_API_KEY="sua-chave"
+curl -f -X POST "https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128" \
+  -H "xi-api-key: $ELEVENLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_v4"}' \
+  --output paulo.mp3
+```
+
+Python, Node, MCP e n8n: [Quickstart](/quickstart) e [MCP, n8n e Make](/mcp-and-automation).
+
+## Uso e licença
+
+Os áudios de exemplo servem para avaliar a voz. Para criar os seus, gere pela ElevenLabs seguindo os [termos de uso da ElevenLabs](https://elevenlabs.io/terms-of-use). Ao publicar voz gerada por IA no YouTube, TikTok ou Instagram, siga a regra de cada plataforma para marcar conteúdo sintético.

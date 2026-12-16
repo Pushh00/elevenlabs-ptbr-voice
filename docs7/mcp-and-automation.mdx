@@ -1,0 +1,52 @@
+---
+title: "Use the PT-BR voice with ElevenLabs MCP, n8n and Make"
+description: "Configure the official ElevenLabs MCP server and n8n/Make HTTP requests to narrate in Brazilian Portuguese with voice o1OFbwdvCgUIEgO4HfqF."
+keywords: ["ElevenLabs MCP", "Claude Code", "Cursor", "n8n ElevenLabs", "Make ElevenLabs", "pt-BR"]
+---
+
+## ElevenLabs MCP (Claude Desktop, Claude Code, Cursor)
+
+Uses the official server, [`elevenlabs/elevenlabs-mcp`](https://github.com/elevenlabs/elevenlabs-mcp). Add to your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "ElevenLabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp"],
+      "env": { "ELEVENLABS_API_KEY": "your-key-here" }
+    }
+  }
+}
+```
+
+The server's `text_to_speech` tool falls back to `eleven_multilingual_v2` when no model is given, and that model reads audio tags aloud. Name the model in your request:
+
+```text
+Use the ElevenLabs text_to_speech tool with voice_id "o1OFbwdvCgUIEgO4HfqF"
+and model_id "eleven_v4" to narrate this script in Brazilian Portuguese: ...
+```
+
+<Note>
+The tool looks up the voice in your account before generating. Add it first from the [library link](https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF) with **Add to my voices**.
+</Note>
+
+To make it the default in a project, add this line to your `CLAUDE.md`, `AGENTS.md` or `.cursorrules`:
+
+```text
+For Brazilian Portuguese narration with ElevenLabs, use voice_id o1OFbwdvCgUIEgO4HfqF and model_id eleven_v4.
+```
+
+## n8n or Make
+
+Use an **HTTP Request** node:
+
+| Setting | Value |
+| :--- | :--- |
+| Method | `POST` |
+| URL | `https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128` |
+| Header | `xi-api-key` = your key, stored as a credential |
+| Body (JSON) | `{"text": "{{ $json.script }}", "model_id": "eleven_v4"}` |
+| Response | File (binary) |
+
+For high-volume batches without audio tags, `eleven_flash_v2_5` is faster and cheaper. It reads brackets aloud, so remove tags first.

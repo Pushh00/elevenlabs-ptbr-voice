@@ -1,0 +1,72 @@
+---
+title: "ElevenLabs audio tags in Brazilian Portuguese: tested examples"
+description: "Four audio tag prompts tested on the pt-BR voice o1OFbwdvCgUIEgO4HfqF with eleven_v4, with exact text, audio, measured timings and credit cost."
+keywords: ["ElevenLabs audio tags", "eleven_v4 tags", "português", "pt-BR", "whispers", "laughs", "pause"]
+---
+
+Audio tags tested on the author's own voice, `o1OFbwdvCgUIEgO4HfqF`, with `eleven_v4` on December 16, 2026. Every prompt below is the exact text sent to the API, and every sample is the unedited, AI-generated output.
+
+## Tested samples
+
+### 1. Shorts/Reels hook: `[excited]` then `[whispers]`
+
+```text
+[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso. [whispers] Ninguém te conta esse truque.
+```
+
+<audio controls preload="none" src="https://raw.githubusercontent.com/Pushh00/elevenlabs-ptbr-voice/main/samples/01-hook-excited-whispers.mp3"></audio>
+
+### 2. Faceless ("canal dark") narration: `[dramatically]`, `[pause]`, `[whispers]`
+
+```text
+[dramatically] Em 1912, o navio que diziam ser impossível de afundar foi para o fundo do mar em menos de três horas. [pause] E o pior… [whispers] os avisos estavam lá.
+```
+
+<audio controls preload="none" src="https://raw.githubusercontent.com/Pushh00/elevenlabs-ptbr-voice/main/samples/02-dark-channel-dramatically-pause.mp3"></audio>
+
+### 3. Humor: `[sarcastic]`, `[sighs]`, `[laughs]`
+
+```text
+[sarcastic] Ah, claro. Mais uma segunda-feira. [sighs] Só mais uma reuniãozinha, disseram. [laughs] Tá bom, tá bom.
+```
+
+<audio controls preload="none" src="https://raw.githubusercontent.com/Pushh00/elevenlabs-ptbr-voice/main/samples/03-humor-sarcastic-sighs-laughs.mp3"></audio>
+
+### 4. UGC ad: `[curious]`, `[excited]`, `[warmly]`
+
+```text
+[curious] Sabe aquele aplicativo que todo mundo está usando? [excited] Eu testei por sete dias seguidos. [warmly] E olha… valeu cada minuto.
+```
+
+<audio controls preload="none" src="https://raw.githubusercontent.com/Pushh00/elevenlabs-ptbr-voice/main/samples/04-ugc-ad-curious-excited-warmly.mp3"></audio>
+
+## What the test showed
+
+Tags are performed, not read aloud. In the API's word timings, `[sighs]` took 0.56 s, `[laughs]` 0.64 s and `[pause]` 0.75 s of audio, while emotion tags like `[excited]` took about 0.1 s before the first word.
+
+Cost on a Creator plan: 263 credits for all four samples (39 s of audio).
+
+## Rules that worked
+
+1. **Tags work on `eleven_v4` and `eleven_v3`.** `eleven_multilingual_v2`, `eleven_flash_v2_5` and `eleven_turbo_v2_5` read the brackets as words. On those models use punctuation and `<break time="1.0s" />` (up to 3 s) instead. `eleven_v4_turbo` was not tested here.
+2. **Write tags in English, the script in Portuguese.**
+3. **Put the tag right before the words it changes.** A tag holds until the next one.
+4. **Describe how the line sounds, not what the speaker does.** ElevenLabs' prompting guide says stage directions like `[grinning]` are not performed. Not tested here.
+5. **Plain words, no hyphens:** `[high voice]`, not `[high-pitched]`.
+6. **Stack tags for layered emotion:** `[sad] [whispers] ...`
+7. **Keep numbers as written on v4.** `1912` was read correctly as a year.
+8. **Punctuation still matters:** commas and periods pause, `…` gives a longer pause, CAPITALS give emphasis.
+9. **v4 has no `speed` setting.** Pace with `[slowly]`, `[pause]` and punctuation.
+
+## Tags for short-form PT-BR content
+
+| Goal | Tags |
+| :--- | :--- |
+| Hook in the first 2 seconds | `[excited]`, `[shouting]`, `[surprised]` |
+| Secret, curiosity | `[whispers]`, `[curious]`, `[mischievously]` |
+| Faceless storytelling | `[dramatically]`, `[nervous]`, `[pause]`, `[long pause]` |
+| Humor | `[sarcastic]`, `[laughs]`, `[chuckles]`, `[sighs]` |
+| Ads and CTAs | `[warmly]`, `[happy]`, `[excited]` |
+| Pacing | `[short pause]`, `[pause]`, `[long pause]`, `[slowly]` |
+
+This list combines ElevenLabs' prompting guidance for `eleven_v4` with the four tests above. Only the tags in the samples were tested on this voice.

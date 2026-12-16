@@ -1,0 +1,17 @@
+{
+  "$schema": "https://context7.com/schema/docs7.json",
+  "name": "ElevenLabs PT-BR Voice",
+  "description": "Brazilian Portuguese (pt-BR) ElevenLabs voice o1OFbwdvCgUIEgO4HfqF: API, MCP and n8n setup, plus tested audio tags.",
+  "colors": { "primary": "#16A34A" },
+  "navigation": {
+    "groups": [
+      { "group": "Get started", "pages": ["index", "quickstart"] },
+      { "group": "Guides", "pages": ["audio-tags", "mcp-and-automation"] },
+      { "group": "Português", "pages": ["pt-br"] }
+    ]
+  },
+  "seo": {
+    "indexing": "navigable",
+    "metatags": { "og:site_name": "ElevenLabs PT-BR Voice" }
+  }
+}

@@ -1,0 +1,80 @@
+---
+title: "Quickstart: generate PT-BR speech with the ElevenLabs API"
+description: "cURL, Python and Node examples for the Brazilian Portuguese ElevenLabs voice o1OFbwdvCgUIEgO4HfqF with eleven_v4."
+keywords: ["ElevenLabs API", "text to speech Python", "ElevenLabs Node", "pt-BR", "o1OFbwdvCgUIEgO4HfqF"]
+---
+
+Set your key in the environment, never in code. `VOICE_ID` is optional: set it to swap in any other voice without editing the examples.
+
+```bash
+export ELEVENLABS_API_KEY="your-key-here"
+export VOICE_ID="o1OFbwdvCgUIEgO4HfqF"   # optional
+```
+
+<Tip>
+If the API answers with a voice-not-found error, open the [library link](https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF) and click **Add to my voices**, then retry.
+</Tip>
+
+## cURL
+
+```bash
+curl -f -X POST "https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID:-o1OFbwdvCgUIEgO4HfqF}?output_format=mp3_44100_128" \
+  -H "xi-api-key: $ELEVENLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_v4"}' \
+  --output paulo.mp3
+```
+
+## Python
+
+```bash
+pip install elevenlabs
+```
+
+```python
+import os
+from elevenlabs.client import ElevenLabs
+from elevenlabs.core import ApiError
+
+VOICE_ID = os.environ.get("VOICE_ID", "o1OFbwdvCgUIEgO4HfqF")
+
+client = ElevenLabs(api_key=os.environ["ELEVENLABS_API_KEY"])
+try:
+    audio = client.text_to_speech.convert(
+        voice_id=VOICE_ID,
+        model_id="eleven_v4",
+        text="[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
+        output_format="mp3_44100_128",
+    )
+    with open("paulo.mp3", "wb") as f:
+        for chunk in audio:
+            f.write(chunk)
+except ApiError as e:
+    # 401: bad key, 404: voice not added to your account, 429: rate limit
+    raise SystemExit(f"ElevenLabs error {e.status_code}: {e.body}")
+```
+
+## Node (18+, ES modules)
+
+```bash
+npm install @elevenlabs/elevenlabs-js
+```
+
+```ts
+import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
+import { createWriteStream } from "node:fs";
+import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
+
+const VOICE_ID = process.env.VOICE_ID ?? "o1OFbwdvCgUIEgO4HfqF";
+
+const client = new ElevenLabsClient({ apiKey: process.env.ELEVENLABS_API_KEY });
+const audio = await client.textToSpeech.convert(VOICE_ID, {
+  text: "[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
+  modelId: "eleven_v4",
+  outputFormat: "mp3_44100_128",
+});
+await pipeline(Readable.fromWeb(audio), createWriteStream("paulo.mp3"));
+```
+
+Runnable files: [examples/ on GitHub](https://github.com/Pushh00/elevenlabs-ptbr-voice/tree/main/examples).
