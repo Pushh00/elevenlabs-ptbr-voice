@@ -48,7 +48,7 @@ Cost on a Creator plan: 263 credits for all four samples (39 s of audio).
 
 ## Rules that worked
 
-1. **Tags work on `eleven_v4` and `eleven_v3`.** `eleven_multilingual_v2`, `eleven_flash_v2_5` and `eleven_turbo_v2_5` read the brackets as words. On those models use punctuation and `<break time="1.0s" />` (up to 3 s) instead. `eleven_v4_turbo` was not tested here.
+1. **Tags work on `eleven_v4` and `eleven_v3`, and on `eleven_v4_turbo` for real-time use** ([ElevenLabs help center](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4)). `eleven_multilingual_v2`, `eleven_flash_v2_5` and `eleven_turbo_v2_5` read the brackets as words. On those models use punctuation and `<break time="1.0s" />` (up to 3 s) instead. These samples were tested on `eleven_v4` only; `eleven_v4_turbo` was not tested with this voice.
 2. **Write tags in English, the script in Portuguese.**
 3. **Put the tag right before the words it changes.** A tag holds until the next one.
 4. **Describe how the line sounds, not what the speaker does.** ElevenLabs' prompting guide says stage directions like `[grinning]` are not performed. Not tested here.

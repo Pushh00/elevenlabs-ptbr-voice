@@ -165,7 +165,7 @@ Runnable files are in [`examples/`](examples/).
 ## FAQ
 
 **Do audio tags like `[whispers]` work in Portuguese?**
-Yes, on `eleven_v4` and `eleven_v3`. Write the tag in English and the script in Portuguese. The [audio tag guide](docs/audio-tags-pt-br.md) has tested examples.
+Yes, on `eleven_v4` and `eleven_v3`, and on `eleven_v4_turbo` for real-time use, per the [ElevenLabs help center](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4). The samples here were tested on `eleven_v4`; `eleven_v4_turbo` was not tested with this voice. Write the tag in English and the script in Portuguese. The [audio tag guide](docs/audio-tags-pt-br.md) has tested examples.
 
 **What if this voice is removed or changed?**
 The 2-year notice period means the owner must give that much notice before removing it. Every example reads `VOICE_ID` from the environment, so switching to another voice is a one-line change.
@@ -197,7 +197,7 @@ Ajustes, live moderation e notice period conferidos nas configurações da voz n
 
 ### Qual modelo usar em português?
 
-`eleven_v4` para qualidade em vídeo e para usar tags; `eleven_v4_turbo` para agentes em tempo real (~100 ms); `eleven_flash_v2_5` para gerar em volume. O `eleven_turbo_v2_5` foi descontinuado.
+`eleven_v4` para qualidade em vídeo e com tags; `eleven_v4_turbo` para agentes em tempo real (~100 ms); `eleven_flash_v2_5` para gerar em volume. O `eleven_turbo_v2_5` foi descontinuado.
 
 ### Como gerar áudio pela API?
 
@@ -225,7 +225,7 @@ O MCP procura a voz na sua conta antes de gerar: adicione-a antes pelo link (**A
 
 ### Como usar tags de áudio em português?
 
-Tag em inglês, texto em português, só no `eleven_v4` ou `eleven_v3`. Ouça as amostras em [`samples/`](samples/) e veja o [guia com os textos testados](docs/audio-tags-pt-br.md#português).
+Tag em inglês, texto em português, no `eleven_v4`, no `eleven_v3` ou, para tempo real, no `eleven_v4_turbo` (segundo a [central de ajuda da ElevenLabs](https://elevenlabs.io/docs/pt/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4)). As amostras foram testadas no `eleven_v4`; o Turbo não foi testado com esta voz. Ouça as amostras em [`samples/`](samples/) e veja o [guia com os textos testados](docs/audio-tags-pt-br.md#português).
 
 ## License
 

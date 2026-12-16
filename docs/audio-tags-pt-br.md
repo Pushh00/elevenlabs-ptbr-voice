@@ -28,7 +28,7 @@ Cost on a Creator plan: 263 credits for all four samples (39 s of audio).
 
 ## Rules that worked
 
-1. **Tags only work on `eleven_v4` and `eleven_v3`.** `eleven_multilingual_v2`, `eleven_flash_v2_5` and `eleven_turbo_v2_5` read the brackets as words. On those models use punctuation and `<break time="1.0s" />` (up to 3 s) instead.
+1. **Tags work on `eleven_v4` and `eleven_v3`, and on `eleven_v4_turbo` for real-time use** ([ElevenLabs help center](https://elevenlabs.io/docs/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4)). These samples were tested on `eleven_v4` only; `eleven_v4_turbo` was not tested with this voice. `eleven_multilingual_v2`, `eleven_flash_v2_5` and `eleven_turbo_v2_5` read the brackets as words. On those models use punctuation and `<break time="1.0s" />` (up to 3 s) instead.
 2. **Write tags in English, the script in Portuguese.** All four samples mix English tags with pt-BR text.
 3. **Put the tag right before the words it changes.** A tag holds until the next one, so change it only where the delivery changes.
 4. **Describe how the line sounds, not what the speaker does.** ElevenLabs' prompting guide says stage directions like `[grinning]` are not performed. Not tested here.
@@ -61,7 +61,7 @@ This tag list combines ElevenLabs' prompting guidance for `eleven_v4` with the f
 
 **Regras que funcionaram:**
 
-1. Tags só funcionam no `eleven_v4` e no `eleven_v3`. No Multilingual v2, Flash v2.5 e Turbo v2.5 o colchete é lido como palavra: use pontuação e `<break time="1.0s" />`.
+1. Tags funcionam no `eleven_v4`, no `eleven_v3` e, para tempo real, no `eleven_v4_turbo` ([central de ajuda da ElevenLabs](https://elevenlabs.io/docs/pt/help-center/product/core-capabilities/text-to-speech/how-do-audio-tags-work-with-eleven-v3-and-v4)). As amostras foram testadas só no `eleven_v4`; o Turbo não foi testado com esta voz. No Multilingual v2, Flash v2.5 e Turbo v2.5 o colchete é lido como palavra: use pontuação e `<break time="1.0s" />`.
 2. Tag em inglês, texto em português.
 3. A tag vem logo antes das palavras que ela muda e vale até a próxima tag.
 4. Descreva como a fala soa, não o que a pessoa faz. Segundo o guia da ElevenLabs, direções de cena como `[grinning]` não são interpretadas (não testado aqui).
