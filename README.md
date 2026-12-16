@@ -4,6 +4,8 @@
 
 This is the author's own voice, published on the ElevenLabs Voice Library. This repository shows how to use it from the API, the official ElevenLabs MCP server, n8n and Make, with tested audio-tag examples in Brazilian Portuguese.
 
+Docs site: [pushh00-elevenlabs-ptbr-voice.docs7.io](https://pushh00-elevenlabs-ptbr-voice.docs7.io/)
+
 All audio in this repository is AI-generated with ElevenLabs. Each file carries ElevenLabs' C2PA content credentials.
 
 ## What is this voice?
@@ -133,17 +135,19 @@ Uses the official server, [`elevenlabs/elevenlabs-mcp`](https://github.com/eleve
 }
 ```
 
-The server's `text_to_speech` tool defaults to English and to an older model, so name both in your request:
+When no model is given, the server's `text_to_speech` tool uses `eleven_multilingual_v2`, which reads audio tags aloud. Its `language` parameter does not change that: in `elevenlabs-mcp` 0.12.2 it only picks the fallback model and is never sent to the API. Name the model instead:
 
 ```text
-Use the ElevenLabs text_to_speech tool with voice_id "o1OFbwdvCgUIEgO4HfqF",
-model_id "eleven_v4" and language "pt" to narrate this script: ...
+Use the ElevenLabs text_to_speech tool with voice_id "o1OFbwdvCgUIEgO4HfqF"
+and model_id "eleven_v4" to narrate this script in Brazilian Portuguese: ...
 ```
+
+The tool looks up the voice in your account before generating, so add it first with **Add to my voices** on the library link.
 
 To make it the default in a project, add this line to your `CLAUDE.md`, `AGENTS.md` or `.cursorrules`:
 
 ```text
-For Brazilian Portuguese narration with ElevenLabs, use voice_id o1OFbwdvCgUIEgO4HfqF, model_id eleven_v4, language "pt".
+For Brazilian Portuguese narration with ElevenLabs, use voice_id o1OFbwdvCgUIEgO4HfqF and model_id eleven_v4.
 ```
 
 ## How do I use it in n8n or Make?
@@ -210,12 +214,14 @@ Se a API responder que a voz não foi encontrada, abra o link e clique em **Adic
 
 ### Como usar no ElevenLabs MCP (Claude, Cursor)?
 
-O servidor MCP usa inglês e um modelo antigo por padrão. Peça assim:
+Sem `model_id`, o servidor MCP usa o `eleven_multilingual_v2`, que lê as tags em voz alta. O parâmetro `language` não resolve: ele só escolhe esse modelo padrão e não é enviado à API. Peça o modelo:
 
 ```text
-Use a ferramenta text_to_speech da ElevenLabs com voice_id "o1OFbwdvCgUIEgO4HfqF",
-model_id "eleven_v4" e language "pt" para narrar este roteiro: ...
+Use a ferramenta text_to_speech da ElevenLabs com voice_id "o1OFbwdvCgUIEgO4HfqF"
+e model_id "eleven_v4" para narrar este roteiro em português do Brasil: ...
 ```
+
+O MCP procura a voz na sua conta antes de gerar: adicione-a antes pelo link (**Adicionar às minhas vozes**).
 
 ### Como usar tags de áudio em português?
 

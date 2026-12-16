@@ -1,8 +1,10 @@
 {
   "$schema": "https://context7.com/schema/docs7.json",
-  "name": "ElevenLabs PT-BR Voice",
-  "description": "Brazilian Portuguese (pt-BR) ElevenLabs voice o1OFbwdvCgUIEgO4HfqF: API, MCP and n8n setup, plus tested audio tags.",
+  "name": "ElevenLabs PT-BR",
+  "description": "Brazilian Portuguese (pt-BR) ElevenLabs voice o1OFbwdvCgUIEgO4HfqF: API, MCP and n8n setup, plus audio tags tested with Eleven v4.",
   "colors": { "primary": "#16A34A" },
+  "favicon": "/favicon.svg",
+  "metadata": { "timestamp": true },
   "navigation": {
     "groups": [
       { "group": "Get started", "pages": ["index", "quickstart"] },
@@ -12,6 +14,14 @@
   },
   "seo": {
     "indexing": "navigable",
-    "metatags": { "og:site_name": "ElevenLabs PT-BR Voice" }
+    "metatags": { "og:site_name": "ElevenLabs PT-BR Voice" },
+    "organization": {
+      "name": "ElevenLabs PT-BR Voice",
+      "url": "https://pushh00-elevenlabs-ptbr-voice.docs7.io",
+      "sameAs": [
+        "https://github.com/Pushh00/elevenlabs-ptbr-voice",
+        "https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF"
+      ]
+    }
   }
 }
