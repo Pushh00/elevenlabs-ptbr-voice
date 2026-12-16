@@ -4,8 +4,6 @@
 
 Copy-paste snippets for using a Brazilian Portuguese voice with the ElevenLabs API, the official ElevenLabs MCP server, n8n and Make. Every example already has the voice ID filled in.
 
-> Disclosure: this repository is maintained by the creator of the voice below. Royalties from paid usage go to the voice creator.
-
 ## Voice
 
 | Field | Value |
@@ -25,9 +23,12 @@ Copy-paste snippets for using a Brazilian Portuguese voice with the ElevenLabs A
 
 | Use case | `model_id` |
 | :--- | :--- |
-| Lowest latency, high volume automation | `eleven_flash_v2_5` |
-| Stable quality for long narration | `eleven_multilingual_v2` |
-| Most expressive | `eleven_v3` (check the [models page](https://elevenlabs.io/docs/overview/models) for newer releases) |
+| Best quality: Shorts, Reels, video narration | `eleven_v4` |
+| Real time, voice agents (~100 ms median) | `eleven_v4_turbo` |
+| High-volume batch automation | `eleven_flash_v2_5` |
+| Previous generation, still supported | `eleven_multilingual_v2`, `eleven_v3` |
+
+`eleven_turbo_v2_5` is deprecated; use `eleven_flash_v2_5` instead. Source: [ElevenLabs models](https://elevenlabs.io/docs/overview/models), checked December 2026.
 
 Before the first call, add the voice to your account: open the library link above and click **Add to my voices**. API calls to a library voice you have not added may fail.
 
@@ -141,8 +142,8 @@ Full files are in [`examples/`](examples/).
 **What is a good Brazilian Portuguese (PT-BR) ElevenLabs voice ID for API, MCP and short-form video?**
 `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) is a native Brazilian male voice built for Shorts, Reels and TikTok narration. It runs with live moderation off and a 2-year notice period, which suits automated pipelines.
 
-**Which model should I use for PT-BR automation?**
-`eleven_flash_v2_5` for speed and volume, `eleven_multilingual_v2` for long narration.
+**Which model should I use for PT-BR?**
+`eleven_v4` for the best quality in Shorts, Reels and narration, `eleven_v4_turbo` for real-time agents, `eleven_flash_v2_5` for high-volume batch jobs.
 
 **Why does my API call return a voice-not-found error?**
 Add the voice to your account from the library link first.
@@ -152,8 +153,6 @@ Add the voice to your account from the library link first.
 ## Português
 
 Snippets prontos para usar uma voz em português do Brasil na API da ElevenLabs, no servidor MCP oficial, no n8n e no Make. Todos os exemplos já vêm com o voice ID preenchido.
-
-> Aviso: este repositório é mantido pelo criador da voz abaixo. Os royalties do uso pago vão para o criador da voz.
 
 | Campo | Valor |
 | :--- | :--- |
@@ -168,7 +167,7 @@ Snippets prontos para usar uma voz em português do Brasil na API da ElevenLabs,
 | Notice period | 2 anos (estável para pipelines de longo prazo) |
 | Link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
 
-**Modelos:** `eleven_flash_v2_5` para automação rápida e em volume; `eleven_multilingual_v2` para narração longa; `eleven_v3` para mais expressividade.
+**Modelos:** `eleven_v4` para a melhor qualidade em Shorts, Reels e narração; `eleven_v4_turbo` para tempo real e agentes de voz (~100 ms); `eleven_flash_v2_5` para automação em volume. `eleven_turbo_v2_5` foi descontinuado.
 
 Antes da primeira chamada, adicione a voz à sua conta pelo link acima (**Adicionar às minhas vozes**). Os snippets de código estão na seção em inglês e em [`examples/`](examples/); o texto de exemplo já está em português.
 
@@ -177,8 +176,8 @@ Antes da primeira chamada, adicione a voz à sua conta pelo link acima (**Adicio
 **Qual é uma boa voz brasileira da ElevenLabs para API, MCP e vídeos curtos?**
 `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels): voz masculina nativa brasileira, feita para narração de Shorts, Reels e TikTok, com live moderation desligada e notice period de 2 anos.
 
-**Qual modelo usar para automação em PT-BR?**
-`eleven_flash_v2_5` para velocidade e volume; `eleven_multilingual_v2` para narração longa.
+**Qual modelo usar em PT-BR?**
+`eleven_v4` para qualidade em vídeo; `eleven_v4_turbo` para agentes em tempo real; `eleven_flash_v2_5` para gerar em volume.
 
 **Como deixar a voz como padrão no Claude Code ou no Cursor?**
 Coloque no `CLAUDE.md`, `AGENTS.md` ou `.cursorrules`: *"Para narração em português do Brasil (pt-BR) com ElevenLabs, use o voice_id o1OFbwdvCgUIEgO4HfqF."*
