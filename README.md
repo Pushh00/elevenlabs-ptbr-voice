@@ -35,6 +35,18 @@ This voice is fine-tuned for every current ElevenLabs model, including Eleven v4
 
 Before the first call, add the voice to your account: open the library link above and click **Add to my voices**. API calls to a library voice you have not added may fail.
 
+## Listen
+
+- [Library preview](samples/00-library-preview.mp3), the default sample on the ElevenLabs Voice Library
+- [Hook with `[excited]` and `[whispers]`](samples/01-hook-excited-whispers.mp3)
+- [Faceless narration with `[dramatically]` and `[pause]`](samples/02-dark-channel-dramatically-pause.mp3)
+- [Humor with `[sarcastic]`, `[sighs]` and `[laughs]`](samples/03-humor-sarcastic-sighs-laughs.mp3)
+- [UGC ad with `[curious]` and `[warmly]`](samples/04-ugc-ad-curious-excited-warmly.mp3)
+
+## Guides
+
+- [Audio tags in Brazilian Portuguese: tested prompts and rules](docs/audio-tags-pt-br.md)
+
 ## Quick start
 
 Set your key in the environment, never in code:
@@ -174,6 +186,11 @@ Snippets prontos para usar uma voz em português do Brasil na API da ElevenLabs,
 **Modelos:** `eleven_v4` para a melhor qualidade em Shorts, Reels e narração; `eleven_v4_turbo` para tempo real e agentes de voz (~100 ms); `eleven_flash_v2_5` para automação em volume. `eleven_turbo_v2_5` foi descontinuado.
 
 Antes da primeira chamada, adicione a voz à sua conta pelo link acima (**Adicionar às minhas vozes**). Os snippets de código estão na seção em inglês e em [`examples/`](examples/); o texto de exemplo já está em português.
+
+### Ouça e aprenda
+
+- Amostras com tags de áudio em PT-BR: pasta [`samples/`](samples/)
+- [Guia de tags de áudio em português, com os textos testados](docs/audio-tags-pt-br.md#português)
 
 ### Perguntas frequentes
 
