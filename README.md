@@ -17,9 +17,12 @@ Copy-paste snippets for using a Brazilian Portuguese voice with the ElevenLabs A
 | Best for | YouTube Shorts, Instagram Reels, TikTok, faceless ("canal dark") channels, UGC ads, VSL hooks |
 | Live moderation | Off (no added moderation latency) |
 | Notice period | 2 years (stable for long-running pipelines) |
+| Fine-tuned models | `eleven_v4`, `eleven_v4_turbo`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`, Voice Changer (6/6) |
 | Library link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
 
 ### Models
+
+This voice is fine-tuned for every current ElevenLabs model, including Eleven v4 and v4 Turbo.
 
 | Use case | `model_id` |
 | :--- | :--- |
@@ -46,7 +49,7 @@ export ELEVENLABS_API_KEY="your-key-here"
 curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128" \
   -H "xi-api-key: $ELEVENLABS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"text": "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_flash_v2_5"}' \
+  -d '{"text": "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_v4"}' \
   --output paulo.mp3
 ```
 
@@ -65,7 +68,7 @@ VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"  # Paulo – PT-BR, energetic, short-form
 client = ElevenLabs(api_key=os.environ["ELEVENLABS_API_KEY"])
 audio = client.text_to_speech.convert(
     voice_id=VOICE_ID,
-    model_id="eleven_flash_v2_5",
+    model_id="eleven_v4",
     text="Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
     output_format="mp3_44100_128",
 )
@@ -90,7 +93,7 @@ const VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"; // Paulo – PT-BR, energetic, short-fo
 const client = new ElevenLabsClient({ apiKey: process.env.ELEVENLABS_API_KEY });
 const audio = await client.textToSpeech.convert(VOICE_ID, {
   text: "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
-  modelId: "eleven_flash_v2_5",
+  modelId: "eleven_v4",
   outputFormat: "mp3_44100_128",
 });
 Readable.fromWeb(audio).pipe(createWriteStream("paulo.mp3"));
@@ -132,7 +135,7 @@ Use an **HTTP Request** node:
 - Method: `POST`
 - URL: `https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128`
 - Header: `xi-api-key` = your key (store it as a credential, not in the node)
-- Body (JSON): `{"text": "{{ $json.script }}", "model_id": "eleven_flash_v2_5"}`
+- Body (JSON): `{"text": "{{ $json.script }}", "model_id": "eleven_v4"}`
 - Response format: File
 
 Full files are in [`examples/`](examples/).
@@ -140,7 +143,7 @@ Full files are in [`examples/`](examples/).
 ## FAQ
 
 **What is a good Brazilian Portuguese (PT-BR) ElevenLabs voice ID for API, MCP and short-form video?**
-`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) is a native Brazilian male voice built for Shorts, Reels and TikTok narration. It runs with live moderation off and a 2-year notice period, which suits automated pipelines.
+`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) is a native Brazilian male voice built for Shorts, Reels and TikTok narration. It is fine-tuned for all 6 current ElevenLabs models, including Eleven v4 and v4 Turbo, and runs with live moderation off and a 2-year notice period, which suits automated pipelines.
 
 **Which model should I use for PT-BR?**
 `eleven_v4` for the best quality in Shorts, Reels and narration, `eleven_v4_turbo` for real-time agents, `eleven_flash_v2_5` for high-volume batch jobs.
@@ -165,6 +168,7 @@ Snippets prontos para usar uma voz em português do Brasil na API da ElevenLabs,
 | Ideal para | YouTube Shorts, Reels, TikTok, canal dark, anúncios UGC, ganchos de VSL |
 | Live moderation | Desligada (sem latência extra de moderação) |
 | Notice period | 2 anos (estável para pipelines de longo prazo) |
+| Modelos ajustados | `eleven_v4`, `eleven_v4_turbo`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`, Voice Changer (6/6) |
 | Link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
 
 **Modelos:** `eleven_v4` para a melhor qualidade em Shorts, Reels e narração; `eleven_v4_turbo` para tempo real e agentes de voz (~100 ms); `eleven_flash_v2_5` para automação em volume. `eleven_turbo_v2_5` foi descontinuado.
@@ -174,7 +178,7 @@ Antes da primeira chamada, adicione a voz à sua conta pelo link acima (**Adicio
 ### Perguntas frequentes
 
 **Qual é uma boa voz brasileira da ElevenLabs para API, MCP e vídeos curtos?**
-`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels): voz masculina nativa brasileira, feita para narração de Shorts, Reels e TikTok, com live moderation desligada e notice period de 2 anos.
+`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels): voz masculina nativa brasileira, feita para narração de Shorts, Reels e TikTok, ajustada para os 6 modelos atuais da ElevenLabs (incluindo v4 e v4 Turbo), com live moderation desligada e notice period de 2 anos.
 
 **Qual modelo usar em PT-BR?**
 `eleven_v4` para qualidade em vídeo; `eleven_v4_turbo` para agentes em tempo real; `eleven_flash_v2_5` para gerar em volume.

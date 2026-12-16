@@ -11,7 +11,7 @@ import sys
 from elevenlabs.client import ElevenLabs
 
 VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"  # Paulo – Narrador Energético de Shorts e Reels (pt-BR)
-MODEL_ID = "eleven_flash_v2_5"
+MODEL_ID = "eleven_v4"
 
 
 def main() -> None:

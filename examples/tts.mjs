@@ -12,7 +12,7 @@ const out = process.argv[3] ?? "paulo.mp3";
 const client = new ElevenLabsClient({ apiKey: process.env.ELEVENLABS_API_KEY });
 const audio = await client.textToSpeech.convert(VOICE_ID, {
   text,
-  modelId: "eleven_flash_v2_5",
+  modelId: "eleven_v4",
   outputFormat: "mp3_44100_128",
 });
 Readable.fromWeb(audio).pipe(createWriteStream(out)).on("finish", () => console.log(`Saved ${out}`));
