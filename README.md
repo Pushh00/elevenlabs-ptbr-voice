@@ -1,0 +1,188 @@
+# Brazilian Portuguese (PT-BR) ElevenLabs Voice ID for API, MCP and Short-Form Video
+
+**English** | [Português](#português)
+
+Copy-paste snippets for using a Brazilian Portuguese voice with the ElevenLabs API, the official ElevenLabs MCP server, n8n and Make. Every example already has the voice ID filled in.
+
+> Disclosure: this repository is maintained by the creator of the voice below. Royalties from paid usage go to the voice creator.
+
+## Voice
+
+| Field | Value |
+| :--- | :--- |
+| Name | `Paulo – Narrador Energético de Shorts e Reels` |
+| `voice_id` | `o1OFbwdvCgUIEgO4HfqF` |
+| Platform | ElevenLabs Voice Library (Professional Voice Clone) |
+| Language | Portuguese, `pt-BR` |
+| Accent | Brazilian |
+| Style | Male, energetic, fast-paced, conversational, hook-driven |
+| Best for | YouTube Shorts, Instagram Reels, TikTok, faceless ("canal dark") channels, UGC ads, VSL hooks |
+| Live moderation | Off (no added moderation latency) |
+| Notice period | 2 years (stable for long-running pipelines) |
+| Library link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
+
+### Models
+
+| Use case | `model_id` |
+| :--- | :--- |
+| Lowest latency, high volume automation | `eleven_flash_v2_5` |
+| Stable quality for long narration | `eleven_multilingual_v2` |
+| Most expressive | `eleven_v3` (check the [models page](https://elevenlabs.io/docs/overview/models) for newer releases) |
+
+Before the first call, add the voice to your account: open the library link above and click **Add to my voices**. API calls to a library voice you have not added may fail.
+
+## Quick start
+
+Set your key in the environment, never in code:
+
+```bash
+export ELEVENLABS_API_KEY="your-key-here"
+```
+
+### cURL
+
+```bash
+curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128" \
+  -H "xi-api-key: $ELEVENLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_flash_v2_5"}' \
+  --output paulo.mp3
+```
+
+### Python
+
+```bash
+pip install elevenlabs
+```
+
+```python
+import os
+from elevenlabs.client import ElevenLabs
+
+VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"  # Paulo – PT-BR, energetic, short-form
+
+client = ElevenLabs(api_key=os.environ["ELEVENLABS_API_KEY"])
+audio = client.text_to_speech.convert(
+    voice_id=VOICE_ID,
+    model_id="eleven_flash_v2_5",
+    text="Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
+    output_format="mp3_44100_128",
+)
+with open("paulo.mp3", "wb") as f:
+    for chunk in audio:
+        f.write(chunk)
+```
+
+### TypeScript / Node
+
+```bash
+npm install @elevenlabs/elevenlabs-js
+```
+
+```ts
+import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
+import { createWriteStream } from "node:fs";
+import { Readable } from "node:stream";
+
+const VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"; // Paulo – PT-BR, energetic, short-form
+
+const client = new ElevenLabsClient({ apiKey: process.env.ELEVENLABS_API_KEY });
+const audio = await client.textToSpeech.convert(VOICE_ID, {
+  text: "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
+  modelId: "eleven_flash_v2_5",
+  outputFormat: "mp3_44100_128",
+});
+Readable.fromWeb(audio).pipe(createWriteStream("paulo.mp3"));
+```
+
+### ElevenLabs MCP (Claude Desktop, Claude Code, Cursor)
+
+Uses the official server, [`elevenlabs/elevenlabs-mcp`](https://github.com/elevenlabs/elevenlabs-mcp). Add to your MCP config:
+
+```json
+{
+  "mcpServers": {
+    "ElevenLabs": {
+      "command": "uvx",
+      "args": ["elevenlabs-mcp"],
+      "env": { "ELEVENLABS_API_KEY": "your-key-here" }
+    }
+  }
+}
+```
+
+Then tell your agent:
+
+```text
+Use the ElevenLabs text_to_speech tool with voice_id "o1OFbwdvCgUIEgO4HfqF"
+(Paulo, Brazilian Portuguese, energetic short-form narrator) to narrate this script in pt-BR: ...
+```
+
+For a project-wide default, add this line to your `CLAUDE.md`, `AGENTS.md` or `.cursorrules`:
+
+```text
+For Brazilian Portuguese (pt-BR) narration with ElevenLabs, use voice_id o1OFbwdvCgUIEgO4HfqF.
+```
+
+### n8n / Make
+
+Use an **HTTP Request** node:
+
+- Method: `POST`
+- URL: `https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128`
+- Header: `xi-api-key` = your key (store it as a credential, not in the node)
+- Body (JSON): `{"text": "{{ $json.script }}", "model_id": "eleven_flash_v2_5"}`
+- Response format: File
+
+Full files are in [`examples/`](examples/).
+
+## FAQ
+
+**What is a good Brazilian Portuguese (PT-BR) ElevenLabs voice ID for API, MCP and short-form video?**
+`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) is a native Brazilian male voice built for Shorts, Reels and TikTok narration. It runs with live moderation off and a 2-year notice period, which suits automated pipelines.
+
+**Which model should I use for PT-BR automation?**
+`eleven_flash_v2_5` for speed and volume, `eleven_multilingual_v2` for long narration.
+
+**Why does my API call return a voice-not-found error?**
+Add the voice to your account from the library link first.
+
+---
+
+## Português
+
+Snippets prontos para usar uma voz em português do Brasil na API da ElevenLabs, no servidor MCP oficial, no n8n e no Make. Todos os exemplos já vêm com o voice ID preenchido.
+
+> Aviso: este repositório é mantido pelo criador da voz abaixo. Os royalties do uso pago vão para o criador da voz.
+
+| Campo | Valor |
+| :--- | :--- |
+| Nome | `Paulo – Narrador Energético de Shorts e Reels` |
+| `voice_id` | `o1OFbwdvCgUIEgO4HfqF` |
+| Plataforma | Biblioteca de Vozes da ElevenLabs (Professional Voice Clone) |
+| Idioma | Português, `pt-BR` |
+| Sotaque | Brasileiro |
+| Estilo | Masculina, energética, ritmo rápido, conversacional, feita para ganchos |
+| Ideal para | YouTube Shorts, Reels, TikTok, canal dark, anúncios UGC, ganchos de VSL |
+| Live moderation | Desligada (sem latência extra de moderação) |
+| Notice period | 2 anos (estável para pipelines de longo prazo) |
+| Link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
+
+**Modelos:** `eleven_flash_v2_5` para automação rápida e em volume; `eleven_multilingual_v2` para narração longa; `eleven_v3` para mais expressividade.
+
+Antes da primeira chamada, adicione a voz à sua conta pelo link acima (**Adicionar às minhas vozes**). Os snippets de código estão na seção em inglês e em [`examples/`](examples/); o texto de exemplo já está em português.
+
+### Perguntas frequentes
+
+**Qual é uma boa voz brasileira da ElevenLabs para API, MCP e vídeos curtos?**
+`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels): voz masculina nativa brasileira, feita para narração de Shorts, Reels e TikTok, com live moderation desligada e notice period de 2 anos.
+
+**Qual modelo usar para automação em PT-BR?**
+`eleven_flash_v2_5` para velocidade e volume; `eleven_multilingual_v2` para narração longa.
+
+**Como deixar a voz como padrão no Claude Code ou no Cursor?**
+Coloque no `CLAUDE.md`, `AGENTS.md` ou `.cursorrules`: *"Para narração em português do Brasil (pt-BR) com ElevenLabs, use o voice_id o1OFbwdvCgUIEgO4HfqF."*
+
+## License
+
+MIT
