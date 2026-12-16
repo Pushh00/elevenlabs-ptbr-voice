@@ -2,7 +2,7 @@
 
 **English** | [Português](#português)
 
-Audio tags tested on the voice `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) with `eleven_v4`, December 16, 2026. Every line below is the exact text sent to the API, and every sample is the unedited output.
+Audio tags tested on the voice `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) with `eleven_v4`, December 16, 2026. Every line below is the exact text sent to the API, and every sample is the unedited, AI-generated output. The voice is the author's own Professional Voice Clone.
 
 ## Tested samples
 
@@ -31,7 +31,7 @@ Cost on a Creator plan: 263 credits for all four samples (39 s of audio).
 1. **Tags only work on `eleven_v4` and `eleven_v3`.** `eleven_multilingual_v2`, `eleven_flash_v2_5` and `eleven_turbo_v2_5` read the brackets as words. On those models use punctuation and `<break time="1.0s" />` (up to 3 s) instead.
 2. **Write tags in English, the script in Portuguese.** All four samples mix English tags with pt-BR text.
 3. **Put the tag right before the words it changes.** A tag holds until the next one, so change it only where the delivery changes.
-4. **Describe how the line sounds, not what the speaker does.** `[whispers]` works; `[grinning]` or `[walking]` is ignored.
+4. **Describe how the line sounds, not what the speaker does.** ElevenLabs' prompting guide says stage directions like `[grinning]` are not performed. Not tested here.
 5. **Plain words, no hyphens:** `[high voice]`, not `[high-pitched]`.
 6. **Stack tags for layered emotion:** `[sad] [whispers] ...`
 7. **Keep numbers as written on v4.** `1912` was read correctly as a year.
@@ -49,13 +49,13 @@ Cost on a Creator plan: 263 credits for all four samples (39 s of audio).
 | Ads and CTAs | `[warmly]`, `[happy]`, `[excited]` |
 | Pacing | `[short pause]`, `[pause]`, `[long pause]`, `[slowly]` |
 
-Full tag reference: [ElevenLabs models documentation](https://elevenlabs.io/docs/overview/models).
+This tag list combines ElevenLabs' prompting guidance for `eleven_v4` with the four tests above. Only the tags in the samples were tested on this voice.
 
 ---
 
 ## Português
 
-Tags de áudio testadas na voz `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) com `eleven_v4`, em 16/12/2026. Os textos acima são exatamente o que foi enviado à API, e os áudios estão sem edição.
+Áudio gerado por IA. Tags de áudio testadas na voz do próprio autor, `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) com `eleven_v4`, em 16/12/2026. Os textos acima são exatamente o que foi enviado à API, e os áudios estão sem edição.
 
 **O que os testes mostraram:** as tags são interpretadas, não lidas em voz alta. `[sighs]` virou um suspiro de 0,56 s, `[laughs]` uma risada de 0,64 s e `[pause]` uma pausa de 0,75 s. As 4 amostras custaram 263 créditos no plano Creator.
 
@@ -64,7 +64,7 @@ Tags de áudio testadas na voz `o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energ�
 1. Tags só funcionam no `eleven_v4` e no `eleven_v3`. No Multilingual v2, Flash v2.5 e Turbo v2.5 o colchete é lido como palavra: use pontuação e `<break time="1.0s" />`.
 2. Tag em inglês, texto em português.
 3. A tag vem logo antes das palavras que ela muda e vale até a próxima tag.
-4. Descreva como a fala soa, não o que a pessoa faz: `[whispers]` funciona, `[sorrindo]` não.
+4. Descreva como a fala soa, não o que a pessoa faz. Segundo o guia da ElevenLabs, direções de cena como `[grinning]` não são interpretadas (não testado aqui).
 5. Palavras simples, sem hífen.
 6. Dá para somar tags: `[sad] [whispers] ...`
 7. No v4, escreva números normalmente: `1912` saiu certo como ano.

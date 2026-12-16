@@ -2,38 +2,37 @@
 
 **English** | [Português](#português)
 
-Copy-paste snippets for using a Brazilian Portuguese voice with the ElevenLabs API, the official ElevenLabs MCP server, n8n and Make. Every example already has the voice ID filled in.
+This is the author's own voice, published on the ElevenLabs Voice Library. This repository shows how to use it from the API, the official ElevenLabs MCP server, n8n and Make, with tested audio-tag examples in Brazilian Portuguese.
 
-## Voice
+All audio in this repository is AI-generated with ElevenLabs. Each file carries ElevenLabs' C2PA content credentials.
+
+## What is this voice?
 
 | Field | Value |
 | :--- | :--- |
 | Name | `Paulo – Narrador Energético de Shorts e Reels` |
 | `voice_id` | `o1OFbwdvCgUIEgO4HfqF` |
-| Platform | ElevenLabs Voice Library (Professional Voice Clone) |
-| Language | Portuguese, `pt-BR` |
-| Accent | Brazilian |
-| Style | Male, energetic, fast-paced, conversational, hook-driven |
-| Best for | YouTube Shorts, Instagram Reels, TikTok, faceless ("canal dark") channels, UGC ads, VSL hooks |
-| Live moderation | Off (no added moderation latency) |
-| Notice period | 2 years (stable for long-running pipelines) |
-| Fine-tuned models | `eleven_v4`, `eleven_v4_turbo`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`, Voice Changer (6/6) |
+| Platform | ElevenLabs Voice Library (Professional Voice Clone of the author) |
+| Language | Portuguese, `pt-BR`, Brazilian accent |
+| Style | Male, energetic, fast-paced, conversational |
+| Made for | YouTube Shorts, Instagram Reels, TikTok, faceless ("canal dark") channels, UGC ads |
+| Fine-tuned for | `eleven_v4`, `eleven_v4_turbo`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, Voice Changer |
+| Live moderation | Off |
+| Notice period | 2 years |
 | Library link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
 
-### Models
+Fine-tuning, live moderation and notice period are as shown in the voice's ElevenLabs settings on December 16, 2026. The voice owner can change them; the library link always shows the current values.
 
-This voice is fine-tuned for every current ElevenLabs model, including Eleven v4 and v4 Turbo.
+## Which ElevenLabs model should I use for PT-BR?
 
 | Use case | `model_id` |
 | :--- | :--- |
-| Best quality: Shorts, Reels, video narration | `eleven_v4` |
+| Best quality: Shorts, Reels, video narration, audio tags | `eleven_v4` |
 | Real time, voice agents (~100 ms median) | `eleven_v4_turbo` |
 | High-volume batch automation | `eleven_flash_v2_5` |
 | Previous generation, still supported | `eleven_multilingual_v2`, `eleven_v3` |
 
-`eleven_turbo_v2_5` is deprecated; use `eleven_flash_v2_5` instead. Source: [ElevenLabs models](https://elevenlabs.io/docs/overview/models), checked December 2026.
-
-Before the first call, add the voice to your account: open the library link above and click **Add to my voices**. API calls to a library voice you have not added may fail.
+`eleven_turbo_v2_5` is deprecated in favor of `eleven_flash_v2_5` (see "Deprecated models" on the [ElevenLabs models page](https://elevenlabs.io/docs/overview/models), checked December 16, 2026).
 
 ## Listen
 
@@ -43,25 +42,26 @@ Before the first call, add the voice to your account: open the library link abov
 - [Humor with `[sarcastic]`, `[sighs]` and `[laughs]`](samples/03-humor-sarcastic-sighs-laughs.mp3)
 - [UGC ad with `[curious]` and `[warmly]`](samples/04-ugc-ad-curious-excited-warmly.mp3)
 
-## Guides
+Exact prompts, measured timings and cost: [Audio tags in Brazilian Portuguese](docs/audio-tags-pt-br.md).
 
-- [Audio tags in Brazilian Portuguese: tested prompts and rules](docs/audio-tags-pt-br.md)
+## How do I call this voice from the API?
 
-## Quick start
-
-Set your key in the environment, never in code:
+Set your key in the environment, never in code. `VOICE_ID` is optional: set it to swap in any other voice without editing the examples.
 
 ```bash
 export ELEVENLABS_API_KEY="your-key-here"
+export VOICE_ID="o1OFbwdvCgUIEgO4HfqF"   # optional
 ```
+
+If the API answers with a voice-not-found error, open the library link and click **Add to my voices**, then retry.
 
 ### cURL
 
 ```bash
-curl -X POST "https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128" \
+curl -f -X POST "https://api.elevenlabs.io/v1/text-to-speech/${VOICE_ID:-o1OFbwdvCgUIEgO4HfqF}?output_format=mp3_44100_128" \
   -H "xi-api-key: $ELEVENLABS_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"text": "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_v4"}' \
+  -d '{"text": "[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_v4"}' \
   --output paulo.mp3
 ```
 
@@ -74,22 +74,27 @@ pip install elevenlabs
 ```python
 import os
 from elevenlabs.client import ElevenLabs
+from elevenlabs.core import ApiError
 
-VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"  # Paulo – PT-BR, energetic, short-form
+VOICE_ID = os.environ.get("VOICE_ID", "o1OFbwdvCgUIEgO4HfqF")
 
 client = ElevenLabs(api_key=os.environ["ELEVENLABS_API_KEY"])
-audio = client.text_to_speech.convert(
-    voice_id=VOICE_ID,
-    model_id="eleven_v4",
-    text="Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
-    output_format="mp3_44100_128",
-)
-with open("paulo.mp3", "wb") as f:
-    for chunk in audio:
-        f.write(chunk)
+try:
+    audio = client.text_to_speech.convert(
+        voice_id=VOICE_ID,
+        model_id="eleven_v4",
+        text="[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
+        output_format="mp3_44100_128",
+    )
+    with open("paulo.mp3", "wb") as f:
+        for chunk in audio:
+            f.write(chunk)
+except ApiError as e:
+    # 401: bad key, 404: voice not added to your account, 429: rate limit
+    raise SystemExit(f"ElevenLabs error {e.status_code}: {e.body}")
 ```
 
-### TypeScript / Node
+### TypeScript / Node (Node 18+, ES modules)
 
 ```bash
 npm install @elevenlabs/elevenlabs-js
@@ -99,19 +104,20 @@ npm install @elevenlabs/elevenlabs-js
 import { ElevenLabsClient } from "@elevenlabs/elevenlabs-js";
 import { createWriteStream } from "node:fs";
 import { Readable } from "node:stream";
+import { pipeline } from "node:stream/promises";
 
-const VOICE_ID = "o1OFbwdvCgUIEgO4HfqF"; // Paulo – PT-BR, energetic, short-form
+const VOICE_ID = process.env.VOICE_ID ?? "o1OFbwdvCgUIEgO4HfqF";
 
 const client = new ElevenLabsClient({ apiKey: process.env.ELEVENLABS_API_KEY });
 const audio = await client.textToSpeech.convert(VOICE_ID, {
-  text: "Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
+  text: "[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.",
   modelId: "eleven_v4",
   outputFormat: "mp3_44100_128",
 });
-Readable.fromWeb(audio).pipe(createWriteStream("paulo.mp3"));
+await pipeline(Readable.fromWeb(audio), createWriteStream("paulo.mp3"));
 ```
 
-### ElevenLabs MCP (Claude Desktop, Claude Code, Cursor)
+## How do I use it with the ElevenLabs MCP server?
 
 Uses the official server, [`elevenlabs/elevenlabs-mcp`](https://github.com/elevenlabs/elevenlabs-mcp). Add to your MCP config:
 
@@ -127,20 +133,20 @@ Uses the official server, [`elevenlabs/elevenlabs-mcp`](https://github.com/eleve
 }
 ```
 
-Then tell your agent:
+The server's `text_to_speech` tool defaults to English and to an older model, so name both in your request:
 
 ```text
-Use the ElevenLabs text_to_speech tool with voice_id "o1OFbwdvCgUIEgO4HfqF"
-(Paulo, Brazilian Portuguese, energetic short-form narrator) to narrate this script in pt-BR: ...
+Use the ElevenLabs text_to_speech tool with voice_id "o1OFbwdvCgUIEgO4HfqF",
+model_id "eleven_v4" and language "pt" to narrate this script: ...
 ```
 
-For a project-wide default, add this line to your `CLAUDE.md`, `AGENTS.md` or `.cursorrules`:
+To make it the default in a project, add this line to your `CLAUDE.md`, `AGENTS.md` or `.cursorrules`:
 
 ```text
-For Brazilian Portuguese (pt-BR) narration with ElevenLabs, use voice_id o1OFbwdvCgUIEgO4HfqF.
+For Brazilian Portuguese narration with ElevenLabs, use voice_id o1OFbwdvCgUIEgO4HfqF, model_id eleven_v4, language "pt".
 ```
 
-### n8n / Make
+## How do I use it in n8n or Make?
 
 Use an **HTTP Request** node:
 
@@ -150,59 +156,71 @@ Use an **HTTP Request** node:
 - Body (JSON): `{"text": "{{ $json.script }}", "model_id": "eleven_v4"}`
 - Response format: File
 
-Full files are in [`examples/`](examples/).
+Runnable files are in [`examples/`](examples/).
 
 ## FAQ
 
-**What is a good Brazilian Portuguese (PT-BR) ElevenLabs voice ID for API, MCP and short-form video?**
-`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels) is a native Brazilian male voice built for Shorts, Reels and TikTok narration. It is fine-tuned for all 6 current ElevenLabs models, including Eleven v4 and v4 Turbo, and runs with live moderation off and a 2-year notice period, which suits automated pipelines.
+**Do audio tags like `[whispers]` work in Portuguese?**
+Yes, on `eleven_v4` and `eleven_v3`. Write the tag in English and the script in Portuguese. The [audio tag guide](docs/audio-tags-pt-br.md) has tested examples.
 
-**Which model should I use for PT-BR?**
-`eleven_v4` for the best quality in Shorts, Reels and narration, `eleven_v4_turbo` for real-time agents, `eleven_flash_v2_5` for high-volume batch jobs.
-
-**Why does my API call return a voice-not-found error?**
-Add the voice to your account from the library link first.
+**What if this voice is removed or changed?**
+The 2-year notice period means the owner must give that much notice before removing it. Every example reads `VOICE_ID` from the environment, so switching to another voice is a one-line change.
 
 ---
 
 ## Português
 
-Snippets prontos para usar uma voz em português do Brasil na API da ElevenLabs, no servidor MCP oficial, no n8n e no Make. Todos os exemplos já vêm com o voice ID preenchido.
+Esta é a voz do próprio autor, publicada na Biblioteca de Vozes da ElevenLabs. O repositório mostra como usá-la pela API, pelo servidor MCP oficial, no n8n e no Make, com exemplos testados de tags de áudio em português.
+
+Todo o áudio deste repositório é gerado por IA na ElevenLabs e traz as credenciais de conteúdo C2PA da ElevenLabs.
+
+### Que voz é esta?
 
 | Campo | Valor |
 | :--- | :--- |
 | Nome | `Paulo – Narrador Energético de Shorts e Reels` |
 | `voice_id` | `o1OFbwdvCgUIEgO4HfqF` |
-| Plataforma | Biblioteca de Vozes da ElevenLabs (Professional Voice Clone) |
-| Idioma | Português, `pt-BR` |
-| Sotaque | Brasileiro |
-| Estilo | Masculina, energética, ritmo rápido, conversacional, feita para ganchos |
-| Ideal para | YouTube Shorts, Reels, TikTok, canal dark, anúncios UGC, ganchos de VSL |
-| Live moderation | Desligada (sem latência extra de moderação) |
-| Notice period | 2 anos (estável para pipelines de longo prazo) |
-| Modelos ajustados | `eleven_v4`, `eleven_v4_turbo`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, `eleven_turbo_v2_5`, Voice Changer (6/6) |
+| Plataforma | Biblioteca de Vozes da ElevenLabs (clone profissional da voz do autor) |
+| Idioma | Português do Brasil, `pt-BR` |
+| Estilo | Masculina, energética, ritmo rápido, conversacional |
+| Feita para | YouTube Shorts, Reels, TikTok, canal dark, anúncios UGC |
+| Ajustada para | `eleven_v4`, `eleven_v4_turbo`, `eleven_multilingual_v2`, `eleven_flash_v2_5`, Voice Changer |
+| Live moderation | Desligada |
+| Notice period | 2 anos |
 | Link | https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF |
 
-**Modelos:** `eleven_v4` para a melhor qualidade em Shorts, Reels e narração; `eleven_v4_turbo` para tempo real e agentes de voz (~100 ms); `eleven_flash_v2_5` para automação em volume. `eleven_turbo_v2_5` foi descontinuado.
+Ajustes, live moderation e notice period conferidos nas configurações da voz na ElevenLabs em 16/12/2026.
 
-Antes da primeira chamada, adicione a voz à sua conta pelo link acima (**Adicionar às minhas vozes**). Os snippets de código estão na seção em inglês e em [`examples/`](examples/); o texto de exemplo já está em português.
+### Qual modelo usar em português?
 
-### Ouça e aprenda
+`eleven_v4` para qualidade em vídeo e para usar tags; `eleven_v4_turbo` para agentes em tempo real (~100 ms); `eleven_flash_v2_5` para gerar em volume. O `eleven_turbo_v2_5` foi descontinuado.
 
-- Amostras com tags de áudio em PT-BR: pasta [`samples/`](samples/)
-- [Guia de tags de áudio em português, com os textos testados](docs/audio-tags-pt-br.md#português)
+### Como gerar áudio pela API?
 
-### Perguntas frequentes
+```bash
+export ELEVENLABS_API_KEY="sua-chave"
+curl -f -X POST "https://api.elevenlabs.io/v1/text-to-speech/o1OFbwdvCgUIEgO4HfqF?output_format=mp3_44100_128" \
+  -H "xi-api-key: $ELEVENLABS_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text": "[excited] Ei, para tudo! Se você cria Shorts ou Reels, olha isso.", "model_id": "eleven_v4"}' \
+  --output paulo.mp3
+```
 
-**Qual é uma boa voz brasileira da ElevenLabs para API, MCP e vídeos curtos?**
-`o1OFbwdvCgUIEgO4HfqF` (Paulo – Narrador Energético de Shorts e Reels): voz masculina nativa brasileira, feita para narração de Shorts, Reels e TikTok, ajustada para os 6 modelos atuais da ElevenLabs (incluindo v4 e v4 Turbo), com live moderation desligada e notice period de 2 anos.
+Se a API responder que a voz não foi encontrada, abra o link e clique em **Adicionar às minhas vozes**. Python, Node e n8n estão na seção em inglês e em [`examples/`](examples/).
 
-**Qual modelo usar em PT-BR?**
-`eleven_v4` para qualidade em vídeo; `eleven_v4_turbo` para agentes em tempo real; `eleven_flash_v2_5` para gerar em volume.
+### Como usar no ElevenLabs MCP (Claude, Cursor)?
 
-**Como deixar a voz como padrão no Claude Code ou no Cursor?**
-Coloque no `CLAUDE.md`, `AGENTS.md` ou `.cursorrules`: *"Para narração em português do Brasil (pt-BR) com ElevenLabs, use o voice_id o1OFbwdvCgUIEgO4HfqF."*
+O servidor MCP usa inglês e um modelo antigo por padrão. Peça assim:
+
+```text
+Use a ferramenta text_to_speech da ElevenLabs com voice_id "o1OFbwdvCgUIEgO4HfqF",
+model_id "eleven_v4" e language "pt" para narrar este roteiro: ...
+```
+
+### Como usar tags de áudio em português?
+
+Tag em inglês, texto em português, só no `eleven_v4` ou `eleven_v3`. Ouça as amostras em [`samples/`](samples/) e veja o [guia com os textos testados](docs/audio-tags-pt-br.md#português).
 
 ## License
 
-MIT
+Code and documentation: [MIT](LICENSE). Audio files in [`samples/`](samples/) are not covered by the MIT license; see [`samples/README.md`](samples/README.md).
