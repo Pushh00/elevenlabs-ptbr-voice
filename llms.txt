@@ -1,0 +1,32 @@
+# ElevenLabs PT-BR voice: Paulo – Narrador Energético de Shorts e Reels
+
+> Brazilian Portuguese (pt-BR) male voice on the ElevenLabs Voice Library, voice_id `o1OFbwdvCgUIEgO4HfqF`. Energetic, fast-paced and conversational, made for YouTube Shorts, Instagram Reels, TikTok, faceless ("canal dark") channels and UGC ads. This repository has copy-paste examples for the ElevenLabs API, the official ElevenLabs MCP server, n8n and Make, plus audio tags tested in Brazilian Portuguese.
+
+- Voice ID: `o1OFbwdvCgUIEgO4HfqF`
+- Recommended model: `eleven_v4` (best quality, supports audio tags); `eleven_v4_turbo` for real time; `eleven_flash_v2_5` for high-volume batches
+- Audio tags: write tags in English and the script in Portuguese, for example `[excited] Ei, para tudo!`
+- If the API returns voice not found, add the voice from the library link first
+- All audio samples are AI-generated with ElevenLabs and carry C2PA content credentials. Code is MIT; the audio samples are not covered by the MIT license
+
+## Docs
+
+- [README](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/README.md): voice details, model choice, cURL, Python and Node examples, MCP and n8n setup, in English and Portuguese
+- [Audio tags in Brazilian Portuguese](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/docs/audio-tags-pt-br.md): four tested prompts with exact text, timings, credit cost and rules that worked
+- [Docs site](https://pushh00-elevenlabs-ptbr-voice.docs7.io/): the same guides as web pages, with its own llms.txt and a search endpoint for agents
+- [Voice library page](https://elevenlabs.io/app/voice-library?voiceId=o1OFbwdvCgUIEgO4HfqF): current settings and the button to add the voice
+
+## Examples
+
+- [tts.sh](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/examples/tts.sh): cURL text-to-speech
+- [tts.py](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/examples/tts.py): Python with the official `elevenlabs` SDK
+- [tts.mjs](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/examples/tts.mjs): Node.js
+- [mcp_config.json](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/examples/mcp_config.json): config for the official ElevenLabs MCP server
+
+## Samples
+
+- [Samples and license](https://github.com/Pushh00/elevenlabs-ptbr-voice/blob/main/samples/README.md): library preview plus four `eleven_v4` samples (hook, faceless narration, humor, UGC ad)
+
+## Optional
+
+- [Voice page on Ranking Vozes](https://rankingvozes.com.br/voz-paulo-shorts-reels/): samples, settings and hooks for Shorts and Reels, in Portuguese
+- [Ranking Vozes](https://rankingvozes.com.br/): ranking of Brazilian Portuguese voices on the ElevenLabs library, updated daily
