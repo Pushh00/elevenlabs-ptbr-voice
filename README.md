@@ -6,6 +6,8 @@ This is the author's own voice, published on the ElevenLabs Voice Library. This 
 
 Docs site: [pushh00-elevenlabs-ptbr-voice.docs7.io](https://pushh00-elevenlabs-ptbr-voice.docs7.io/)
 
+Voice page with samples, settings and hooks: [rankingvozes.com.br/voz-paulo-shorts-reels](https://rankingvozes.com.br/voz-paulo-shorts-reels/). PT-BR voice ranking: [rankingvozes.com.br](https://rankingvozes.com.br/)
+
 All audio in this repository is AI-generated with ElevenLabs. Each file carries ElevenLabs' C2PA content credentials.
 
 ## What is this voice?
@@ -175,6 +177,8 @@ The 2-year notice period means the owner must give that much notice before remov
 ## Português
 
 Esta é a voz do próprio autor, publicada na Biblioteca de Vozes da ElevenLabs. O repositório mostra como usá-la pela API, pelo servidor MCP oficial, no n8n e no Make, com exemplos testados de tags de áudio em português.
+
+Página da voz com amostras, configurações e ganchos: [rankingvozes.com.br/voz-paulo-shorts-reels](https://rankingvozes.com.br/voz-paulo-shorts-reels/). Ranking de vozes PT-BR: [rankingvozes.com.br](https://rankingvozes.com.br/)
 
 Todo o áudio deste repositório é gerado por IA na ElevenLabs e traz as credenciais de conteúdo C2PA da ElevenLabs.
 
